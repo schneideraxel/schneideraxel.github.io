@@ -52,6 +52,30 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+document.documentElement.dataset.theme = localStorage.getItem("theme") || (systemTheme.matches ? "dark" : "light");
+document.addEventListener("DOMContentLoaded", () => {
+  const button = document.getElementById("theme-toggle");
+  function updateThemeButton() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    button.textContent = dark ? "\u2600\uFE0E" : "☾";
+    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  updateThemeButton();
+  button.addEventListener("click", () => {
+    document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", document.documentElement.dataset.theme);
+    updateThemeButton();
+  });
+  systemTheme.addEventListener("change", () => {
+    if (!localStorage.getItem("theme")) {
+      document.documentElement.dataset.theme = systemTheme.matches ? "dark" : "light";
+      updateThemeButton();
+    }
+  });
+});
+</script>
 <link rel="canonical" href="https://schneideraxel.github.io/">
 <script type="application/ld+json">
 {
@@ -116,6 +140,7 @@ ul.task-list li input[type="checkbox"] {
   <a href="mailto:as4538@cornell.edu">Email</a>
   <a href="https://linkedin.com/in/axel-schneider-1798492ba">LinkedIn</a>
   <a href="https://github.com/schneideraxel">GitHub</a>
+  <button id="theme-toggle" type="button" aria-label="Switch color mode">☾</button>
 </div>
 </div>
 <div class="reading-column">
